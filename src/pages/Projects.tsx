@@ -2,10 +2,14 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { ArrowUpRight, Check, X } from 'lucide-react';
 import { GithubIcon } from '../components/SocialLinks';
 import { showcaseProjects, ShowcaseProject } from '../data/projects';
+import { useReveal } from '../hooks/useReveal';
 
 export const ProjectsPage: React.FC = () => {
   const [modalProject, setModalProject] = useState<ShowcaseProject | null>(null);
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const headerReveal = useReveal<HTMLElement>({ threshold: 0.08 });
+  const gridReveal = useReveal<HTMLDivElement>({ threshold: 0.06 });
+  const [settledCards, setSettledCards] = useState<Record<string, boolean>>({});
 
   const openModal = useCallback((project: ShowcaseProject) => {
     setModalProject(project);
@@ -51,40 +55,72 @@ export const ProjectsPage: React.FC = () => {
       aria-labelledby="projects-heading"
     >
       {/* Centered Minimal Section Label */}
-      <p className="w-full text-center text-[14px] font-semibold tracking-[3px] uppercase text-[#92909F] bg-transparent select-none mb-2 anim-fade-up">
+      <p
+        className={`w-full text-center text-[14px] font-semibold tracking-[3px] uppercase text-[#92909F] bg-transparent select-none mb-2 reveal-up ${
+          headerReveal.isVisible ? 'is-visible' : ''
+        }`}
+      >
         MY WORK / SELECTED PROJECTS
       </p>
 
       {/* Compact Section Header */}
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5 lg:mb-6 anim-fade-up">
+      <header
+        ref={headerReveal.ref}
+        className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5 lg:mb-6"
+      >
         <div className="text-left max-w-2xl">
           <h2
             id="projects-heading"
-            className="text-2xl sm:text-[1.85rem] lg:text-[2rem] font-extrabold tracking-tight text-[#111128] leading-[1.15]"
+            style={{ '--reveal-delay': '60ms' } as React.CSSProperties}
+            className={`text-2xl sm:text-[1.85rem] lg:text-[2rem] font-extrabold tracking-tight text-[#111128] leading-[1.15] reveal-up ${
+              headerReveal.isVisible ? 'is-visible' : ''
+            }`}
           >
             Selected Projects
           </h2>
-          <p className="mt-1 text-xs sm:text-[13.5px] text-[#5C5C72] leading-snug font-normal">
+          <p
+            style={{ '--reveal-delay': '135ms' } as React.CSSProperties}
+            className={`mt-1 text-xs sm:text-[13.5px] text-[#5C5C72] leading-snug font-normal reveal-up ${
+              headerReveal.isVisible ? 'is-visible' : ''
+            }`}
+          >
             Applications and software solutions built through engineering practice and real-world problem-solving.
           </p>
         </div>
 
-        <span className="font-mono text-xs font-semibold tracking-[2px] uppercase text-[#92909F] shrink-0 self-start sm:self-end pb-0.5 select-none">
+        <span
+          style={{ '--reveal-delay': '160ms' } as React.CSSProperties}
+          className={`font-mono text-xs font-semibold tracking-[2px] uppercase text-[#92909F] shrink-0 self-start sm:self-end pb-0.5 select-none reveal-up ${
+            headerReveal.isVisible ? 'is-visible' : ''
+          }`}
+        >
           {String(showcaseProjects.length).padStart(2, '0')} PROJECTS
         </span>
       </header>
 
       {/* Compact 2 × 2 Project Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 items-stretch anim-fade-up-d1">
-        {showcaseProjects.map((project) => {
+      <div
+        ref={gridReveal.ref}
+        className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 items-stretch"
+      >
+        {showcaseProjects.map((project, index) => {
           const visibleTech = project.technologies.slice(0, 4);
           const extraTechCount = Math.max(0, project.technologies.length - visibleTech.length);
+          const isSettled = Boolean(settledCards[project.id]);
 
           return (
             <article
               key={project.id}
               onClick={() => openModal(project)}
-              className="group cursor-pointer bg-white rounded-[16px] border border-[#E9DFFF] shadow-[0_3px_16px_rgba(124,58,237,0.04)] hover:shadow-[0_12px_28px_rgba(124,58,237,0.1)] hover:border-[#8B5CF6]/50 hover:-translate-y-1 active:scale-[0.99] sm:active:scale-100 motion-reduce:hover:translate-y-0 transition-all duration-300 p-3.5 sm:p-4 flex flex-col"
+              onAnimationEnd={(e) => {
+                if (e.animationName === 'fadeUp') {
+                  setSettledCards((prev) => ({ ...prev, [project.id]: true }));
+                }
+              }}
+              style={!isSettled ? ({ '--reveal-delay': `${index * 85}ms` } as React.CSSProperties) : undefined}
+              className={`group cursor-pointer bg-white rounded-[16px] border border-[#E9DFFF] shadow-[0_3px_16px_rgba(124,58,237,0.04)] hover:shadow-[0_12px_28px_rgba(124,58,237,0.1)] hover:border-[#8B5CF6]/50 hover:-translate-y-1 hover:scale-[1.015] active:scale-[0.99] motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 transition-all duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] p-3.5 sm:p-4 flex flex-col ${
+                !isSettled ? `reveal-up ${gridReveal.isVisible ? 'is-visible' : ''}` : ''
+              }`}
             >
               {/* Top Section: Full Uncropped Demo Image with Safe Hover-Zoom Buffer */}
               <div className="w-full aspect-[2/1] rounded-xl overflow-hidden bg-[#FCFAFF] border border-[#EFEAFF] p-2.5 flex items-center justify-center shrink-0">
@@ -92,7 +128,7 @@ export const ProjectsPage: React.FC = () => {
                   src={project.imageUrl}
                   alt={project.imageAlt || `${project.title} screenshot`}
                   loading="lazy"
-                  className="max-w-full max-h-full w-auto h-auto rounded-[12px] border border-[#EAE3FA]/80 shadow-[0_2px_10px_rgba(17,17,40,0.05)] transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
+                  className="max-w-full max-h-full w-auto h-auto rounded-[12px] border border-[#EAE3FA]/80 shadow-[0_2px_10px_rgba(17,17,40,0.05)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
                 />
               </div>
 
@@ -103,7 +139,7 @@ export const ProjectsPage: React.FC = () => {
                     <span className="text-[11px] font-semibold uppercase tracking-wider text-[#7C3AED] leading-none">
                       {project.category}
                     </span>
-                    <span className="text-[11px] font-medium text-[#92909F] group-hover:text-[#7C3AED] transition-colors">
+                    <span className="text-[11px] font-medium text-[#92909F] group-hover:text-[#7C3AED] group-hover:translate-x-0.5 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
                       Details &rarr;
                     </span>
                   </div>
@@ -152,7 +188,7 @@ export const ProjectsPage: React.FC = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 min-h-[38px] sm:min-h-[32px] px-3.5 sm:px-3 py-1.5 sm:py-1 rounded-lg bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-semibold shadow-xs transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-1"
+                        className="inline-flex items-center gap-1 min-h-[38px] sm:min-h-[32px] px-3.5 sm:px-3 py-1.5 sm:py-1 rounded-lg bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-semibold shadow-xs hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-1"
                       >
                         <span>Live Demo</span>
                         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -165,7 +201,7 @@ export const ProjectsPage: React.FC = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 min-h-[38px] sm:min-h-[32px] px-3.5 sm:px-3 py-1.5 sm:py-1 rounded-lg bg-white border border-[#E9DFFF] text-[#111128] text-xs font-semibold hover:bg-[#F5F3FF] hover:border-[#7C3AED]/40 hover:text-[#7C3AED] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-1"
+                        className="inline-flex items-center gap-1.5 min-h-[38px] sm:min-h-[32px] px-3.5 sm:px-3 py-1.5 sm:py-1 rounded-lg bg-white border border-[#E9DFFF] text-[#111128] text-xs font-semibold hover:bg-[#F5F3FF] hover:border-[#7C3AED]/40 hover:text-[#7C3AED] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-1"
                       >
                         <GithubIcon className="w-3.5 h-3.5" />
                         <span>GitHub</span>
@@ -194,13 +230,13 @@ export const ProjectsPage: React.FC = () => {
           aria-modal="true"
           aria-label={`${modalProject.title} project details`}
           onClick={closeModal}
-          className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-8 bg-[#111128]/55 backdrop-blur-sm transition-opacity duration-200 motion-reduce:transition-none ${
+          className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-8 bg-[#111128]/55 backdrop-blur-sm transition-opacity duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
             isModalVisible ? 'opacity-100' : 'opacity-0'
           }`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`relative w-full max-w-3xl max-h-[90dvh] sm:max-h-[86vh] flex flex-col overflow-hidden bg-white rounded-2xl border border-[#E9DFFF] shadow-[0_24px_60px_rgba(17,17,40,0.22)] transition-all duration-200 motion-reduce:transition-none ${
+            className={`relative w-full max-w-3xl max-h-[90dvh] sm:max-h-[86vh] flex flex-col overflow-hidden bg-white rounded-2xl border border-[#E9DFFF] shadow-[0_24px_60px_rgba(17,17,40,0.22)] transition-all duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
               isModalVisible ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-2'
             }`}
           >
@@ -306,7 +342,7 @@ export const ProjectsPage: React.FC = () => {
                     href={modalProject.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-sm font-semibold shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2"
+                    className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-sm font-semibold shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2"
                   >
                     <span>Live Demo</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -318,7 +354,7 @@ export const ProjectsPage: React.FC = () => {
                     href={modalProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-white border border-[#E9DFFF] text-[#111128] text-sm font-semibold hover:bg-[#F5F3FF] hover:border-[#7C3AED]/40 hover:text-[#7C3AED] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 whitespace-nowrap"
+                    className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-white border border-[#E9DFFF] text-[#111128] text-sm font-semibold hover:bg-[#F5F3FF] hover:border-[#7C3AED]/40 hover:text-[#7C3AED] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 whitespace-nowrap"
                   >
                     <GithubIcon className="w-4 h-4" />
                     <span>GitHub Repository</span>

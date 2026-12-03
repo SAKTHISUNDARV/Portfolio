@@ -50,7 +50,7 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({ links, className = '',
           rel={link.icon === 'email' ? undefined : 'noopener noreferrer'}
           aria-label={link.ariaLabel}
           role="listitem"
-          className={`${dim} flex items-center justify-center rounded-xl bg-white border border-[#E9DFFF] text-[#111128] shadow-xs transition-all duration-200 hover:border-[#6425D5] hover:text-[#6425D5] hover:bg-[#F3EDFF] hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6425D5] focus-visible:ring-offset-2`}
+          className={`${dim} flex items-center justify-center rounded-xl bg-white border border-[#E9DFFF] text-[#111128] shadow-xs transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#6425D5] hover:text-[#6425D5] hover:bg-[#F3EDFF] hover:-translate-y-[2px] hover:scale-[1.02] active:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6425D5] focus-visible:ring-offset-2`}
         >
           {getIcon(link.icon)}
           <span className="sr-only">{link.name}</span>

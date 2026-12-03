@@ -45,25 +45,25 @@ export const Hero: React.FC<HeroProps> = ({ personal, socialLinks, onViewProject
           </div>
 
           {/* Name heading */}
-          <h1 className="anim-fade-up-d1 text-[clamp(2rem,8.5vw,2.75rem)] sm:text-[clamp(2.55rem,4.4vw,4.25rem)] font-extrabold tracking-tight text-[#111128] leading-[1.08]">
-            {personal.firstName}&nbsp;
-            <span className="text-[#6425D5]">{personal.lastName}</span>
+          <h1 className="text-[clamp(2rem,8.5vw,2.75rem)] sm:text-[clamp(2.55rem,4.4vw,4.25rem)] font-extrabold tracking-tight text-[#111128] leading-[1.08]">
+            <span className="inline-block anim-fade-up-d1">{personal.firstName}</span>&nbsp;
+            <span className="inline-block text-[#6425D5] anim-fade-up-d2">{personal.lastName}</span>
           </h1>
 
           {/* Professional title */}
-          <p className="anim-fade-up-d2 mt-2.5 sm:mt-3 text-[clamp(0.9375rem,1.1vw,1.0625rem)] font-medium text-[#111128] flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <p className="anim-fade-up-d3 mt-2.5 sm:mt-3 text-[clamp(0.9375rem,1.1vw,1.0625rem)] font-medium text-[#111128] flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span className="font-semibold text-[#111128]">{personal.title.primary}</span>
             <span className="hidden sm:inline text-[#8252E8]/40 font-light" aria-hidden="true">|</span>
             <span className="font-semibold text-[#6425D5]">{personal.title.secondary}</span>
           </p>
 
           {/* Bio paragraph */}
-          <p className="anim-fade-up-d2 mt-3.5 sm:mt-4 text-[clamp(0.875rem,0.95vw,0.95rem)] text-[#77758F] leading-[1.75] max-w-[510px]">
+          <p className="anim-fade-up-d4 mt-3.5 sm:mt-4 text-[clamp(0.875rem,0.95vw,0.95rem)] text-[#77758F] leading-[1.75] max-w-[510px]">
             {personal.bio}
           </p>
 
           {/* CTA buttons: View Projects & About Me */}
-          <div className="anim-fade-up-d3 mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+          <div className="anim-fade-up-d4 mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
             <Button
               variant="primary"
               size="hero"
@@ -89,7 +89,7 @@ export const Hero: React.FC<HeroProps> = ({ personal, socialLinks, onViewProject
           </div>
 
           {/* Social links */}
-          <div className="anim-fade-up-d4 mt-5 sm:mt-6">
+          <div className="anim-fade-up-d5 mt-5 sm:mt-6">
             <SocialLinks links={socialLinks} />
           </div>
         </div>

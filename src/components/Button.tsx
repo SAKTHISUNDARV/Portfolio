@@ -28,7 +28,7 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   const base =
     'inline-flex items-center justify-center font-semibold rounded-xl ' +
-    'transition-all duration-200 ' +
+    'transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ' +
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5420C9] focus-visible:ring-offset-2 ' +
     'disabled:opacity-50 disabled:cursor-not-allowed select-none whitespace-nowrap';
 
@@ -48,19 +48,19 @@ export const Button: React.FC<ButtonProps> = ({
       'bg-[#6425D5] text-white ' +
       'hover:bg-[#521cb5] ' +
       'shadow-button hover:shadow-button-hover ' +
-      'hover:-translate-y-[2px] active:translate-y-0',
+      'hover:-translate-y-[2px] hover:scale-[1.02] active:translate-y-0 active:scale-[0.98]',
     secondary:
       'bg-white text-[#111128] ' +
       'border border-[#E9DFFF] ' +
       'hover:border-[#6425D5] hover:text-[#6425D5] hover:bg-[#F3EDFF] ' +
-      'shadow-xs hover:-translate-y-[2px] active:translate-y-0',
+      'shadow-xs hover:-translate-y-[2px] hover:scale-[1.02] active:translate-y-0 active:scale-[0.98]',
     outline:
       'bg-transparent text-[#111128] ' +
       'border border-[#E9DFFF] ' +
-      'hover:border-[#6425D5] hover:text-[#6425D5] hover:bg-[#F3EDFF]/50',
+      'hover:border-[#6425D5] hover:text-[#6425D5] hover:bg-[#F3EDFF]/50 hover:scale-[1.02] active:scale-[0.98]',
     ghost:
       'bg-transparent text-[#77758F] ' +
-      'hover:text-[#111128] hover:bg-[#F3EDFF]/50',
+      'hover:text-[#111128] hover:bg-[#F3EDFF]/50 active:scale-[0.98]',
   };
 
   const cls =

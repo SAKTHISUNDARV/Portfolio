@@ -1,6 +1,7 @@
 import React from 'react';
 import { HorizontalTimeline } from '../components/journey/HorizontalTimeline';
 import { LearningMilestone } from '../components/journey/TimelineMilestoneCard';
+import { useReveal } from '../hooks/useReveal';
 
 const LEARNING_MILESTONES: LearningMilestone[] = [
   {
@@ -49,6 +50,8 @@ const LEARNING_MILESTONES: LearningMilestone[] = [
 ];
 
 export const Journey: React.FC = () => {
+  const headerReveal = useReveal<HTMLElement>({ threshold: 0.08 });
+
   return (
     <div
       className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8 flex flex-col gap-7 sm:gap-8 lg:gap-9"
@@ -57,8 +60,12 @@ export const Journey: React.FC = () => {
       {/* ══════════════════════════════════════════════════════════
           SECTION INTRODUCTION
       ══════════════════════════════════════════════════════════ */}
-      <header className="w-full anim-fade-up">
-        <p className="w-full text-center text-[14px] font-semibold tracking-[3px] uppercase text-[#92909F] bg-transparent select-none mb-3 sm:mb-4">
+      <header ref={headerReveal.ref} className="w-full">
+        <p
+          className={`w-full text-center text-[14px] font-semibold tracking-[3px] uppercase text-[#92909F] bg-transparent select-none mb-3 sm:mb-4 reveal-up ${
+            headerReveal.isVisible ? 'is-visible' : ''
+          }`}
+        >
           MY STORY / MY GROWTH
         </p>
 
@@ -67,11 +74,26 @@ export const Journey: React.FC = () => {
             id="journey-heading"
             className="text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold tracking-tight text-[#111128] leading-[1.15]"
           >
-            The Journey{' '}
-            <span className="text-[#7C3AED]">So Far.</span>
+            <span
+              style={{ '--reveal-delay': '60ms' } as React.CSSProperties}
+              className={`inline-block reveal-up ${headerReveal.isVisible ? 'is-visible' : ''}`}
+            >
+              The Journey
+            </span>{' '}
+            <span
+              style={{ '--reveal-delay': '135ms' } as React.CSSProperties}
+              className={`text-[#7C3AED] inline-block reveal-up ${headerReveal.isVisible ? 'is-visible' : ''}`}
+            >
+              So Far.
+            </span>
           </h2>
 
-          <p className="mt-2 text-xs sm:text-sm text-[#5C5C72] leading-relaxed font-normal">
+          <p
+            style={{ '--reveal-delay': '195ms' } as React.CSSProperties}
+            className={`mt-2 text-xs sm:text-sm text-[#5C5C72] leading-relaxed font-normal reveal-up ${
+              headerReveal.isVisible ? 'is-visible' : ''
+            }`}
+          >
             From my first lines of code to building applications and exploring emerging technologies.
           </p>
         </div>

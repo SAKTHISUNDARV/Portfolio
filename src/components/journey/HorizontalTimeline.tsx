@@ -59,7 +59,7 @@ export const HorizontalTimeline: React.FC<HorizontalTimelineProps> = ({ mileston
     if (!isVisible || hasFinishedReveal) return;
     const timeout = window.setTimeout(() => {
       setHasFinishedReveal(true);
-    }, milestones.length * 100 + 350);
+    }, milestones.length * 85 + 520);
     return () => window.clearTimeout(timeout);
   }, [isVisible, hasFinishedReveal, milestones.length]);
 
@@ -79,7 +79,7 @@ export const HorizontalTimeline: React.FC<HorizontalTimelineProps> = ({ mileston
 
   const getRevealDelay = (index: number) => {
     if (prefersReducedMotion || !isVisible || hasFinishedReveal) return 0;
-    return index * 100;
+    return index * 85;
   };
 
   const topPlacements = [
@@ -119,13 +119,18 @@ export const HorizontalTimeline: React.FC<HorizontalTimelineProps> = ({ mileston
                   index={milestoneIndex}
                   isActive={isActive}
                   isVisible={isVisible}
+                  hasFinishedReveal={hasFinishedReveal}
                   revealDelayMs={getRevealDelay(milestoneIndex)}
                   onActivate={setActiveIndex}
                   onDeactivate={() => setActiveIndex(null)}
                   onKeyNavigate={handleKeyNavigate}
                 />
                 {/* Vertical Connector Stem aligned to marker at 1/3 card width */}
-                <div className="relative h-5" aria-hidden="true">
+                <div
+                  style={{ '--reveal-delay': `${milestoneIndex * 85 + 120}ms` } as React.CSSProperties}
+                  className={`relative h-5 reveal-fade ${isVisible ? 'is-visible' : ''}`}
+                  aria-hidden="true"
+                >
                   <span
                     className={`absolute top-0 bottom-0 left-1/3 -translate-x-1/2 w-[1.5px] transition-colors duration-200 ${
                       isActive ? 'bg-[#7C3AED]' : 'bg-[#D8C7FF]'
@@ -139,24 +144,34 @@ export const HorizontalTimeline: React.FC<HorizontalTimelineProps> = ({ mileston
 
         {/* Central Horizontal Purple Line & Circular Markers */}
         <div className="relative grid grid-cols-6 items-center h-6" aria-hidden="true">
-          <div className="absolute left-[8.333%] right-[8.333%] top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-[#E9DFFF] via-[#C4B5FD] to-[#7C3AED]/80 rounded-full" />
+          <div
+            className={`absolute left-[8.333%] right-[8.333%] top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-[#E9DFFF] via-[#C4B5FD] to-[#7C3AED]/80 rounded-full reveal-line-x ${
+              isVisible ? 'is-visible' : ''
+            }`}
+          />
 
           {milestones.map((milestone, idx) => {
             const isActive = activeIndex === idx;
             const isLatest = Boolean(milestone.isLatest);
 
             return (
-              <div key={milestone.year} className="relative z-10 flex justify-center items-center">
+              <div
+                key={milestone.year}
+                style={{ '--reveal-delay': `${idx * 85 + 80}ms` } as React.CSSProperties}
+                className={`relative z-10 flex justify-center items-center reveal-scale ${
+                  isVisible ? 'is-visible' : ''
+                }`}
+              >
                 <span
                   onMouseEnter={() => setActiveIndex(idx)}
                   onMouseLeave={() => setActiveIndex(null)}
                   className={[
-                    'rounded-full transition-all duration-200 cursor-pointer',
+                    'rounded-full transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer',
                     isActive
                       ? 'w-4 h-4 bg-[#7C3AED] border-2 border-white ring-4 ring-[#7C3AED]/20 shadow-sm'
                       : isLatest
                       ? 'w-3.5 h-3.5 bg-[#7C3AED] border-2 border-white ring-4 ring-[#7C3AED]/15'
-                      : 'w-3 h-3 bg-white border-2 border-[#8B5CF6] hover:scale-125',
+                      : 'w-3 h-3 bg-white border-2 border-[#8B5CF6] hover:scale-110',
                   ].join(' ')}
                 />
               </div>
@@ -179,7 +194,11 @@ export const HorizontalTimeline: React.FC<HorizontalTimelineProps> = ({ mileston
                 className={`${colClass} flex flex-col`}
               >
                 {/* Vertical Connector Stem aligned to marker at 2/3 card width */}
-                <div className="relative h-5" aria-hidden="true">
+                <div
+                  style={{ '--reveal-delay': `${milestoneIndex * 85 + 120}ms` } as React.CSSProperties}
+                  className={`relative h-5 reveal-fade ${isVisible ? 'is-visible' : ''}`}
+                  aria-hidden="true"
+                >
                   <span
                     className={`absolute top-0 bottom-0 left-2/3 -translate-x-1/2 w-[1.5px] transition-colors duration-200 ${
                       isActive || milestone.isLatest ? 'bg-[#7C3AED]' : 'bg-[#D8C7FF]'
@@ -191,6 +210,7 @@ export const HorizontalTimeline: React.FC<HorizontalTimelineProps> = ({ mileston
                   index={milestoneIndex}
                   isActive={isActive}
                   isVisible={isVisible}
+                  hasFinishedReveal={hasFinishedReveal}
                   revealDelayMs={getRevealDelay(milestoneIndex)}
                   onActivate={setActiveIndex}
                   onDeactivate={() => setActiveIndex(null)}
@@ -213,6 +233,7 @@ export const HorizontalTimeline: React.FC<HorizontalTimelineProps> = ({ mileston
             index={idx}
             isActive={activeIndex === idx}
             isVisible={isVisible}
+            hasFinishedReveal={hasFinishedReveal}
             revealDelayMs={getRevealDelay(idx)}
             onActivate={setActiveIndex}
             onDeactivate={() => setActiveIndex(null)}
@@ -226,7 +247,9 @@ export const HorizontalTimeline: React.FC<HorizontalTimelineProps> = ({ mileston
       ══════════════════════════════════════════════════════════ */}
       <div className="sm:hidden relative space-y-4">
         <div
-          className="absolute left-3 top-4 bottom-4 w-[2px] bg-gradient-to-b from-[#E9DFFF] via-[#C4B5FD] to-[#7C3AED]"
+          className={`absolute left-3 top-4 bottom-4 w-[2px] bg-gradient-to-b from-[#E9DFFF] via-[#C4B5FD] to-[#7C3AED] reveal-line-y ${
+            isVisible ? 'is-visible' : ''
+          }`}
           aria-hidden="true"
         />
 
@@ -251,6 +274,7 @@ export const HorizontalTimeline: React.FC<HorizontalTimelineProps> = ({ mileston
                 index={idx}
                 isActive={isActive}
                 isVisible={isVisible}
+                hasFinishedReveal={hasFinishedReveal}
                 revealDelayMs={getRevealDelay(idx)}
                 onActivate={setActiveIndex}
                 onDeactivate={() => setActiveIndex(null)}

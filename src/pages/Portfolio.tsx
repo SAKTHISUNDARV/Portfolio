@@ -20,7 +20,8 @@ export const Portfolio: React.FC = () => {
       const navbarHeight = 84;
       const elementPosition = el.getBoundingClientRect().top + window.scrollY;
       const offsetPosition = Math.max(0, elementPosition - navbarHeight);
-      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: offsetPosition, behavior: reduced ? 'auto' : 'smooth' });
     }
   };
 
@@ -30,7 +31,8 @@ export const Portfolio: React.FC = () => {
       const navbarHeight = 84;
       const elementPosition = el.getBoundingClientRect().top + window.scrollY;
       const offsetPosition = Math.max(0, elementPosition - navbarHeight);
-      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: offsetPosition, behavior: reduced ? 'auto' : 'smooth' });
     }
   };
 

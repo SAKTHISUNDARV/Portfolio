@@ -79,9 +79,10 @@ export const Navbar: React.FC<NavbarProps> = ({ name, navItems, resumeUrl }) => 
       const elementPosition = el.getBoundingClientRect().top + window.scrollY;
       const offsetPosition = Math.max(0, elementPosition - navbarHeight);
 
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({
         top: offsetPosition,
-        behavior: 'smooth',
+        behavior: reduced ? 'auto' : 'smooth',
       });
     }
     setActiveHash(hash);
@@ -99,11 +100,11 @@ export const Navbar: React.FC<NavbarProps> = ({ name, navItems, resumeUrl }) => 
   return (
     <>
       {/* Fixed Header Wrapper */}
-      <header className="fixed top-0 left-0 w-full z-50 px-2.5 min-[380px]:px-3 sm:px-6 lg:px-8 pt-2.5 sm:pt-4 transition-all duration-300 pointer-events-none">
+      <header className="fixed top-0 left-0 w-full z-50 px-2.5 min-[380px]:px-3 sm:px-6 lg:px-8 pt-2.5 sm:pt-4 transition-all duration-300 pointer-events-none anim-fade-down">
         {/* Floating Rounded Pill Navbar */}
         <nav
           aria-label="Main Navigation"
-          className="max-w-7xl mx-auto bg-white/90 sm:bg-white/95 backdrop-blur-xl border border-[#E9DFFF] shadow-[0_4px_24px_rgba(100,37,213,0.06)] rounded-full px-3 min-[380px]:px-4 sm:px-6 py-2 sm:py-3 flex items-center justify-between gap-2 pointer-events-auto transition-all duration-300"
+          className="max-w-7xl mx-auto bg-white/90 sm:bg-white/95 backdrop-blur-xl border border-[#E9DFFF] shadow-[0_4px_24px_rgba(100,37,213,0.06)] rounded-full px-3 min-[380px]:px-4 sm:px-6 py-2 sm:py-3 flex items-center justify-between gap-2 pointer-events-auto transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
         >
           {/* Brand Left: Logo and Name */}
           <a
@@ -113,13 +114,13 @@ export const Navbar: React.FC<NavbarProps> = ({ name, navItems, resumeUrl }) => 
             aria-label={`${name} - Home`}
           >
             {/* Custom SS Monogram Logo */}
-            <div className="shrink-0 flex items-center">
+            <div className="shrink-0 flex items-center transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]">
               <Logo />
             </div>
 
             {/* Brand Name */}
             <div className="flex items-center min-w-0">
-              <span className="text-[0.95rem] min-[380px]:text-[1.05rem] sm:text-[1.125rem] font-bold tracking-tight text-[#111128] leading-none group-hover:text-[#6425D5] transition-colors font-mono whitespace-nowrap">
+              <span className="text-[0.95rem] min-[380px]:text-[1.05rem] sm:text-[1.125rem] font-bold tracking-tight text-[#111128] leading-none group-hover:text-[#6425D5] transition-colors duration-200 font-mono whitespace-nowrap">
                 {name}
               </span>
             </div>
@@ -134,10 +135,10 @@ export const Navbar: React.FC<NavbarProps> = ({ name, navItems, resumeUrl }) => 
                   key={item.name}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className={`px-3 xl:px-4 py-1.5 text-[0.875rem] rounded-full transition-all duration-200 select-none ${
+                  className={`px-3 xl:px-4 py-1.5 text-[0.875rem] rounded-full transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] select-none active:scale-[0.98] ${
                     isActive
                       ? 'bg-[#F3EDFF] text-[#6425D5] font-semibold shadow-xs'
-                      : 'text-[#77758F] hover:text-[#6425D5] hover:bg-[#F3EDFF]/50 font-medium'
+                      : 'text-[#77758F] hover:text-[#6425D5] hover:bg-[#F3EDFF]/50 hover:-translate-y-px font-medium'
                   }`}
                 >
                   {item.name}
@@ -151,7 +152,7 @@ export const Navbar: React.FC<NavbarProps> = ({ name, navItems, resumeUrl }) => 
             <a
               href={resumeUrl}
               download="Sakthi_Sundar_Resume.pdf"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#6425D5] to-[#8252E8] shadow-[0_4px_14px_rgba(100,37,213,0.25)] hover:shadow-[0_6px_20px_rgba(100,37,213,0.38)] hover:-translate-y-px active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6425D5] focus-visible:ring-offset-2"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#6425D5] to-[#8252E8] shadow-[0_4px_14px_rgba(100,37,213,0.25)] hover:shadow-[0_6px_20px_rgba(100,37,213,0.38)] hover:-translate-y-px hover:scale-[1.02] active:translate-y-0 active:scale-[0.98] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6425D5] focus-visible:ring-offset-2"
             >
               <Download className="w-4 h-4 shrink-0 text-white" />
               <span>Resume</span>

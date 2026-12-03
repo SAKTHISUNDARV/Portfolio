@@ -69,7 +69,7 @@ export const DeveloperWorkspace: React.FC = () => {
       {/* ── 1. AMBIENT GLOW ─────────────────────────────────────── */}
       <div
         aria-hidden="true"
-        className="absolute w-[62%] h-[62%] rounded-full bg-[#6425D5]/12 blur-3xl -z-10 pointer-events-none"
+        className="absolute w-[62%] h-[62%] rounded-full bg-[#6425D5]/12 blur-3xl -z-10 pointer-events-none anim-ambient-glow"
       />
 
       {/* ── 2. FLOATING JAVA CODE EDITOR (Top-right behind laptop) ─ */}
@@ -191,7 +191,7 @@ export const DeveloperWorkspace: React.FC = () => {
           className={`absolute ${badge.posClass} -translate-x-1/2 -translate-y-1/2 z-30`}
         >
           <div
-            className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#E9DFFF] shadow-[0_6px_18px_rgba(100,37,213,0.08)] hover:scale-105 hover:border-[#7C3AED]/45 transition-all duration-200 ${badge.anim}`}
+            className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#E9DFFF] shadow-[0_6px_18px_rgba(100,37,213,0.08)] hover:scale-[1.02] hover:border-[#7C3AED]/45 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${badge.anim}`}
           >
             {badge.glyph}
             <span className="text-[10.5px] sm:text-[11px] font-bold text-[#111128] font-sans whitespace-nowrap">

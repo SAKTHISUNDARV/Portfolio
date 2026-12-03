@@ -1,18 +1,28 @@
 import React from 'react';
 import { resolvedContact } from '../data/portfolio';
 import { Logo } from './Logo';
+import { useReveal } from '../hooks/useReveal';
 
 const { emailAddress, githubUrl, linkedinUrl } = resolvedContact;
 
 export const Footer: React.FC = () => {
+  const { ref, isVisible } = useReveal<HTMLElement>({ threshold: 0.05 });
+
   const scrollToTop = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   };
 
   return (
-    <footer className="relative z-10 w-full bg-gradient-to-b from-[#FAF8FF] to-white border-t border-[#E9DFFF] overflow-x-clip">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex flex-col lg:flex-row items-center justify-between gap-3 text-center lg:text-left">
+    <footer
+      ref={ref}
+      className="relative z-10 w-full bg-gradient-to-b from-[#FAF8FF] to-white border-t border-[#E9DFFF] overflow-x-clip"
+    >
+      <div
+        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex flex-col lg:flex-row items-center justify-between gap-3 text-center lg:text-left reveal-up ${
+          isVisible ? 'is-visible' : ''
+        }`}
+      >
         
         {/* Left: Monogram & Copyright */}
         <div className="flex items-center gap-2.5">
@@ -41,7 +51,7 @@ export const Footer: React.FC = () => {
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center min-h-[40px] sm:min-h-0 px-2 sm:px-0 py-1 sm:py-0 text-[#5C5C72] hover:text-[#6425D5] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6425D5] focus-visible:ring-offset-2 rounded whitespace-nowrap"
+            className="inline-flex items-center min-h-[40px] sm:min-h-0 px-2 sm:px-0 py-1 sm:py-0 text-[#5C5C72] hover:text-[#6425D5] hover:-translate-y-px transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6425D5] focus-visible:ring-offset-2 rounded whitespace-nowrap"
           >
             GitHub
           </a>
@@ -50,14 +60,14 @@ export const Footer: React.FC = () => {
             href={linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center min-h-[40px] sm:min-h-0 px-2 sm:px-0 py-1 sm:py-0 text-[#5C5C72] hover:text-[#6425D5] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6425D5] focus-visible:ring-offset-2 rounded whitespace-nowrap"
+            className="inline-flex items-center min-h-[40px] sm:min-h-0 px-2 sm:px-0 py-1 sm:py-0 text-[#5C5C72] hover:text-[#6425D5] hover:-translate-y-px transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6425D5] focus-visible:ring-offset-2 rounded whitespace-nowrap"
           >
             LinkedIn
           </a>
 
           <a
             href={`mailto:${emailAddress}`}
-            className="inline-flex items-center min-h-[40px] sm:min-h-0 px-2 sm:px-0 py-1 sm:py-0 text-[#5C5C72] hover:text-[#6425D5] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6425D5] focus-visible:ring-offset-2 rounded whitespace-nowrap"
+            className="inline-flex items-center min-h-[40px] sm:min-h-0 px-2 sm:px-0 py-1 sm:py-0 text-[#5C5C72] hover:text-[#6425D5] hover:-translate-y-px transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6425D5] focus-visible:ring-offset-2 rounded whitespace-nowrap"
           >
             Email
           </a>
@@ -66,7 +76,7 @@ export const Footer: React.FC = () => {
             type="button"
             onClick={scrollToTop}
             aria-label="Scroll back to top"
-            className="min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-1.5 sm:py-1 rounded-full bg-[#F3EDFF] border border-[#E9DFFF] text-[#6425D5] hover:bg-[#6425D5] hover:text-white hover:border-[#6425D5] font-semibold shadow-xs transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6425D5] focus-visible:ring-offset-2 cursor-pointer whitespace-nowrap"
+            className="min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-1.5 sm:py-1 rounded-full bg-[#F3EDFF] border border-[#E9DFFF] text-[#6425D5] hover:bg-[#6425D5] hover:text-white hover:border-[#6425D5] hover:-translate-y-px hover:scale-[1.02] active:scale-[0.98] font-semibold shadow-xs transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6425D5] focus-visible:ring-offset-2 cursor-pointer whitespace-nowrap"
           >
             ↑ Top
           </button>

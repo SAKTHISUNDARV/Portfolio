@@ -5,6 +5,7 @@
 @layer base {
   :root {
     --navbar-height: 68px;
+    --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   *,
@@ -52,19 +53,115 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
 @keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.96); }
+  from { opacity: 0; transform: scale(0.97); }
   to   { opacity: 1; transform: scale(1); }
 }
 
+@keyframes lineGrowX {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes lineGrowY {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+@keyframes ambientBreath {
+  0%, 100% { opacity: 0.72; transform: scale(0.98); }
+  50%      { opacity: 1;    transform: scale(1.03); }
+}
+
+@keyframes subtleGradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+@keyframes contactAmbientDrift {
+  0%, 100% { transform: rotate(-18deg) translate3d(0px, 0px, 0); }
+  50%      { transform: rotate(-16.5deg) translate3d(-10px, 8px, 0); }
+}
+
+@keyframes contactAmbientDriftSoft {
+  0%, 100% { transform: translate3d(0px, 0px, 0); opacity: 0.85; }
+  50%      { transform: translate3d(10px, -8px, 0); opacity: 1; }
+}
+
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(54, 184, 121, 0.11); }
+  50%      { box-shadow: 0 0 0 6px rgba(54, 184, 121, 0.05); }
+}
+
 /* ─── Animation utility classes ────────── */
-.anim-fade-up      { animation: fadeUp  0.52s               cubic-bezier(0.22, 1, 0.36, 1) both; }
-.anim-fade-up-d1   { animation: fadeUp  0.52s 0.07s          cubic-bezier(0.22, 1, 0.36, 1) both; }
-.anim-fade-up-d2   { animation: fadeUp  0.52s 0.14s          cubic-bezier(0.22, 1, 0.36, 1) both; }
-.anim-fade-up-d3   { animation: fadeUp  0.52s 0.21s          cubic-bezier(0.22, 1, 0.36, 1) both; }
-.anim-fade-up-d4   { animation: fadeUp  0.52s 0.28s          cubic-bezier(0.22, 1, 0.36, 1) both; }
-.anim-scale-in     { animation: scaleIn 0.58s 0.08s          cubic-bezier(0.22, 1, 0.36, 1) both; }
-.animate-fade-in-up{ animation: fadeUp  0.42s               cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-fade-down    { animation: fadeDown 0.52s               var(--ease-premium) both; }
+.anim-fade-up      { animation: fadeUp   0.56s               var(--ease-premium) both; }
+.anim-fade-up-d1   { animation: fadeUp   0.56s 0.075s        var(--ease-premium) both; }
+.anim-fade-up-d2   { animation: fadeUp   0.56s 0.15s         var(--ease-premium) both; }
+.anim-fade-up-d3   { animation: fadeUp   0.56s 0.225s        var(--ease-premium) both; }
+.anim-fade-up-d4   { animation: fadeUp   0.56s 0.3s          var(--ease-premium) both; }
+.anim-fade-up-d5   { animation: fadeUp   0.56s 0.375s        var(--ease-premium) both; }
+.anim-scale-in     { animation: scaleIn  0.64s 0.12s         var(--ease-premium) both; }
+.animate-fade-in-up{ animation: fadeUp   0.42s               var(--ease-premium) both; }
+
+/* ─── Scroll-triggered reveal utilities (Intersection Observer) ─── */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.reveal-up.is-visible {
+  animation: fadeUp 0.6s var(--ease-premium) var(--reveal-delay, 0ms) both;
+}
+
+.reveal-fade {
+  opacity: 0;
+}
+.reveal-fade.is-visible {
+  animation: fadeIn 0.56s var(--ease-premium) var(--reveal-delay, 0ms) both;
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.97);
+}
+.reveal-scale.is-visible {
+  animation: scaleIn 0.6s var(--ease-premium) var(--reveal-delay, 0ms) both;
+}
+
+.reveal-line-x {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.reveal-line-x.is-visible {
+  animation: lineGrowX 0.72s var(--ease-premium) var(--reveal-delay, 0ms) both;
+}
+
+.reveal-line-y {
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+.reveal-line-y.is-visible {
+  animation: lineGrowY 0.72s var(--ease-premium) var(--reveal-delay, 0ms) both;
+}
+
+.anim-ambient-glow {
+  animation: ambientBreath 7s ease-in-out infinite;
+}
+
+.anim-gradient-ambient {
+  background-size: 140% 140%;
+  animation: subtleGradientShift 10s ease-in-out infinite;
+}
 
 /* ─── 3D Developer Workspace Keyframes & Utilities ─── */
 @keyframes floatSlow {
@@ -141,6 +238,7 @@
   border-radius: 48% 52% 64% 36%;
   background: radial-gradient(ellipse at 40% 55%, rgba(243, 237, 255, 0.64), rgba(255, 255, 255, 0) 69%);
   transform: rotate(-18deg);
+  animation: contactAmbientDrift 12s ease-in-out infinite;
 }
 
 .contact-section::after {
@@ -150,6 +248,7 @@
   height: 13rem;
   border-radius: 50%;
   background: radial-gradient(ellipse, rgba(243, 237, 255, 0.74), transparent 70%);
+  animation: contactAmbientDriftSoft 10s ease-in-out infinite;
 }
 
 .contact-layout {
@@ -162,7 +261,6 @@
 
 .contact-copy {
   max-width: 1080px;
-  animation: fadeUp 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .contact-intro {
@@ -241,6 +339,7 @@
   border-radius: 50%;
   background: #36b879;
   box-shadow: 0 0 0 3px rgba(54, 184, 121, 0.11);
+  animation: statusPulse 3.4s ease-in-out infinite;
 }
 
 .contact-quote-card h2 {
@@ -269,7 +368,6 @@
 .contact-option-wrap {
   position: relative;
   min-width: 0;
-  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .contact-option {
@@ -287,14 +385,22 @@
   box-shadow: 0 5px 18px rgba(47, 32, 83, 0.035);
   color: #6425d5;
   text-decoration: none;
-  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease, background 240ms ease;
+  transition:
+    transform 240ms var(--ease-premium),
+    box-shadow 240ms var(--ease-premium),
+    border-color 240ms var(--ease-premium),
+    background 240ms var(--ease-premium);
 }
 
 a.contact-option:hover {
-  transform: translateY(-4px);
+  transform: translateY(-4px) scale(1.015);
   border-color: #d5c2f5;
   background: #fdfbff;
   box-shadow: 0 13px 28px rgba(76, 43, 139, 0.09);
+}
+
+a.contact-option:active {
+  transform: translateY(-1px) scale(0.99);
 }
 
 .contact-option:focus-visible {
@@ -311,7 +417,7 @@ a.contact-option:hover {
   border-radius: 50%;
   background: #f3edff;
   color: #6425d5;
-  transition: background 240ms ease, transform 240ms ease;
+  transition: background 240ms var(--ease-premium), transform 240ms var(--ease-premium);
 }
 
 .contact-option__icon > svg {
@@ -320,7 +426,7 @@ a.contact-option:hover {
 }
 
 a.contact-option:hover .contact-option__icon {
-  transform: scale(1.04);
+  transform: scale(1.02);
   background: #eee5ff;
 }
 
@@ -361,13 +467,20 @@ a.contact-option:hover .contact-option__icon {
   background: #fff;
   color: #7550c3;
   cursor: pointer;
-  transition: transform 200ms ease, border-color 200ms ease, background 200ms ease;
+  transition:
+    transform 220ms var(--ease-premium),
+    border-color 220ms var(--ease-premium),
+    background 220ms var(--ease-premium);
 }
 
 .contact-copy-button:hover {
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(1.02);
   border-color: #d5c2f5;
   background: #faf7ff;
+}
+
+.contact-copy-button:active {
+  transform: scale(0.96);
 }
 
 .contact-copy-button > svg {
@@ -392,7 +505,10 @@ a.contact-option:hover .contact-option__icon {
   border-radius: 50%;
   background: #fff;
   color: #7550c3;
-  transition: transform 240ms ease, border-color 240ms ease, background 240ms ease;
+  transition:
+    transform 240ms var(--ease-premium),
+    border-color 240ms var(--ease-premium),
+    background 240ms var(--ease-premium);
 }
 
 .contact-option__arrow > svg {
@@ -424,6 +540,7 @@ a.contact-option:hover .contact-option__arrow {
   border-radius: 50%;
   background: #36b879;
   box-shadow: 0 0 0 4px rgba(54, 184, 121, 0.1), 0 0 11px rgba(54, 184, 121, 0.32);
+  animation: statusPulse 3.4s ease-in-out infinite;
 }
 
 .contact-availability__line {
@@ -599,7 +716,19 @@ a.contact-option:hover .contact-option__arrow {
     scroll-behavior:            auto   !important;
   }
 
-  .contact-copy {
+  .reveal-up,
+  .reveal-fade,
+  .reveal-scale,
+  .reveal-line-x,
+  .reveal-line-y {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .contact-copy,
+  .anim-ambient-glow,
+  .anim-gradient-ambient {
     animation: none !important;
   }
 }

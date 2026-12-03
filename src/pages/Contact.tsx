@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { resolvedContact } from '../data/portfolio';
 import { GithubIcon, LinkedinIcon } from '../components/SocialLinks';
+import { useReveal } from '../hooks/useReveal';
 
 type ContactOption = {
   label: string;
@@ -40,6 +41,9 @@ const contactOptions: ContactOption[] = [
 export const Contact: React.FC = () => {
   const [emailCopied, setEmailCopied] = useState(false);
   const [copyError, setCopyError] = useState<string | null>(null);
+  const introReveal = useReveal<HTMLDivElement>({ threshold: 0.08 });
+  const optionsReveal = useReveal<HTMLDivElement>({ threshold: 0.08 });
+  const availabilityReveal = useReveal<HTMLDivElement>({ threshold: 0.08 });
 
   const copyEmail = async () => {
     try {
@@ -58,20 +62,39 @@ export const Contact: React.FC = () => {
   return (
     <section id="contact" aria-label="Contact" className="contact-section">
       <div className="contact-background" aria-hidden="true" />
-      <div className="contact-layout">
-        <p className="contact-eyebrow anim-fade-up">GET IN TOUCH</p>
+      <div ref={introReveal.ref} className="contact-layout">
+        <p className={`contact-eyebrow reveal-up ${introReveal.isVisible ? 'is-visible' : ''}`}>
+          GET IN TOUCH
+        </p>
         <div className="contact-copy">
           <div className="contact-intro">
-            <div className="contact-heading anim-fade-up">
+            <div className="contact-heading">
               <h1 className="contact-title">
-                <span>Let's</span>
-                <span className="contact-title__accent">Connect</span>
+                <span
+                  style={{ '--reveal-delay': '70ms' } as React.CSSProperties}
+                  className={`reveal-up ${introReveal.isVisible ? 'is-visible' : ''}`}
+                >
+                  Let's
+                </span>
+                <span
+                  style={{ '--reveal-delay': '145ms' } as React.CSSProperties}
+                  className={`contact-title__accent reveal-up ${introReveal.isVisible ? 'is-visible' : ''}`}
+                >
+                  Connect
+                </span>
               </h1>
-              <p className="contact-subtitle">
+              <p
+                style={{ '--reveal-delay': '210ms' } as React.CSSProperties}
+                className={`contact-subtitle reveal-up ${introReveal.isVisible ? 'is-visible' : ''}`}
+              >
                 Have an opportunity, an idea, or a project in mind? Let's start a conversation.
               </p>
             </div>
-            <aside className="contact-quote-card anim-fade-up-d1" aria-label="Availability">
+            <aside
+              style={{ '--reveal-delay': '180ms' } as React.CSSProperties}
+              className={`contact-quote-card reveal-up ${introReveal.isVisible ? 'is-visible' : ''}`}
+              aria-label="Availability"
+            >
               <span className="contact-quote-card__status">
                 <span className="contact-quote-card__dot" aria-hidden="true" />
                 Available
@@ -81,7 +104,7 @@ export const Contact: React.FC = () => {
             </aside>
           </div>
 
-          <div className="contact-options" aria-label="Contact options">
+          <div ref={optionsReveal.ref} className="contact-options" aria-label="Contact options">
             {contactOptions.map(({ label, detail, href, icon, external }, index) => {
               const content = (
                 <>
@@ -99,8 +122,8 @@ export const Contact: React.FC = () => {
               return (
                 <div
                   key={label}
-                  className="contact-option-wrap"
-                  style={{ animationDelay: `${0.12 + index * 0.08}s` }}
+                  className={`contact-option-wrap reveal-up ${optionsReveal.isVisible ? 'is-visible' : ''}`}
+                  style={{ '--reveal-delay': `${index * 85}ms` } as React.CSSProperties}
                 >
                   <a
                     className={`contact-option${label === 'Email' ? ' contact-option--with-copy' : ''}`}
@@ -130,10 +153,19 @@ export const Contact: React.FC = () => {
             {emailCopied ? 'Email address copied.' : copyError ? `Unable to copy email address. ${copyError}` : ''}
           </p>
 
-          <div className="contact-availability">
+          <div
+            ref={availabilityReveal.ref}
+            className={`contact-availability reveal-up ${availabilityReveal.isVisible ? 'is-visible' : ''}`}
+          >
             <span className="contact-availability__dot" aria-hidden="true" />
             <span>Open to Opportunities</span>
-            <span className="contact-availability__line" aria-hidden="true" />
+            <span
+              style={{ '--reveal-delay': '140ms' } as React.CSSProperties}
+              className={`contact-availability__line reveal-line-x ${
+                availabilityReveal.isVisible ? 'is-visible' : ''
+              }`}
+              aria-hidden="true"
+            />
           </div>
         </div>
       </div>
